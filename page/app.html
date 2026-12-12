@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App — Palmy Cowboy</title>
+<meta name="description" content="Palmy Cowboy App page: Expo marketplace app screens, how to test in Expo Go, repo and honest status.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">🤠 Palmy Cowboy</a>
+  <nav aria-label="Main"><a href="../index.html">Home</a><a href="marketplace.html">Marketplace</a><a href="sell.html">Sell</a><a href="saved.html">Saved <span id="savedCount" class="pill">0</span></a><a href="offers.html">Offers</a><a href="messages.html">Messages</a><a href="app.html" class="active" aria-current="page">App</a><a href="photos.html">Photos</a><a href="categories.html">Categories</a><a href="notifications.html">Notifications</a><a href="repos.html">Repos</a><a href="docs.html">Docs</a><a href="backend.html">Backend</a><a href="help.html">Help</a><a href="about.html">About</a><a href="run.html">Run it</a></nav>
+</header>
+
+<main class="pagehead"><span class="tag">App page</span><h1>Palmy Cowboy App</h1>
+<p class="muted">The Expo (React Native) marketplace app — Shop / Sell / Saved / Menu — sharing the same listings, offers, saved items and <code>backend/</code> API as this website.</p></main>
+<section id="app"><p><img class="hero-gif" src="../assets/palmy-cowboy.gif" alt="Palmy Cowboy slideshow of boots, hats and jeans"></p>
+<div class="stats" id="stats" aria-label="Marketplace stats"></div>
+<div class="grid">
+<article class="card"><h3>🛒 Shop</h3><p class="muted">Browse boots, hats, bootcut jeans, shirts and belts. Same catalog as the <a href="marketplace.html">Marketplace</a> page, including the size-8 boots spotlight.</p><a class="btn small" href="marketplace.html">Open Marketplace</a></article>
+<article class="card"><h3>🏷️ Sell</h3><p class="muted">Post a listing from the app or the <a href="sell.html">Sell</a> page — one listing everywhere once the backend is deployed.</p><a class="btn small" href="sell.html">Open Sell</a></article>
+<article class="card"><h3>🔖 Saved</h3><p class="muted">Saved items, offers and messages follow you between app and website.</p><a class="btn small" href="saved.html">Open Saved</a> <a class="btn small ghost" href="offers.html">Offers</a> <a class="btn small ghost" href="messages.html">Messages</a></article>
+<article class="card"><h3>📱 Test in Expo Go</h3><p class="muted">From the app repo: <code>npx expo start --port 8083 --tunnel</code>, then open it in Expo Go. On-device SQLite today; set <code>EXPO_PUBLIC_API_URL</code> once <code>backend/</code> is deployed.</p><p><a href="https://github.com/iimel3952-sketch/Palmy-Cowboy-App">Palmy-Cowboy-App repo →</a></p></article>
+</div></section>
+<section id="appStatus"><h2>Honest status</h2><div class="grid">
+<div class="card"><h3>✅ Real</h3><p class="muted">App screens on local data, this multi-page website, real product photos on the <a href="photos.html">Photos</a> page, and the backend API + tests in <code>backend/</code>.</p></div>
+<div class="card"><h3>⏳ Not yet</h3><p class="muted">No App Store / Google Play listing yet, auth returns <code>501 auth_not_configured</code> until a real provider is connected, and payments are not connected — no fake checkout or fake store buttons.</p></div>
+</div><p><a class="btn" href="run.html">Run it →</a> <a class="btn ghost" href="repos.html">All repos</a></p></section>
+
+<footer>Palmy Cowboy · Palmy Flask LLC · © <span data-year></span> · Demo listings are marked DEMO. Real payments/auth are not connected yet.<br>
+<a href="marketplace.html">Marketplace</a> · <a href="sell.html">Sell</a> · <a href="saved.html">Saved</a> · <a href="offers.html">Offers</a> · <a href="messages.html">Messages</a> · <a href="app.html">App</a> · <a href="photos.html">Photos</a> · <a href="categories.html">Categories</a> · <a href="notifications.html">Notifications</a> · <a href="repos.html">Repos</a> · <a href="docs.html">Docs</a> · <a href="backend.html">Backend</a> · <a href="help.html">Help</a> · <a href="about.html">About</a> · <a href="run.html">Run it</a> · <a href="https://github.com/iimel3952-sketch/Cowboy">GitHub</a> · <a href="https://iimel3952-sketch.github.io/Cowboy/">Live site</a></footer>
+<script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backend — Palmy Cowboy</title>
+<meta name="description" content="Palmy Cowboy Backend page: the backend/ Node API, routes, run commands and health check.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">🤠 Palmy Cowboy</a>
+  <nav aria-label="Main"><a href="../index.html">Home</a><a href="marketplace.html">Marketplace</a><a href="sell.html">Sell</a><a href="saved.html">Saved <span id="savedCount" class="pill">0</span></a><a href="offers.html">Offers</a><a href="messages.html">Messages</a><a href="app.html">App</a><a href="photos.html">Photos</a><a href="categories.html">Categories</a><a href="notifications.html">Notifications</a><a href="repos.html">Repos</a><a href="docs.html">Docs</a><a href="backend.html" class="active" aria-current="page">Backend</a><a href="help.html">Help</a><a href="about.html">About</a><a href="run.html">Run it</a></nav>
+</header>
+
+<main class="pagehead"><span class="tag">Backend page</span><h1>Backend API</h1>
+<p class="muted">The shared <code>backend/</code> folder: a zero-dependency Node 22+ API for listings, offers, saved items, messages, notifications, reviews, follows, search alerts, reports, recommendations and price history.</p></main>
+<section id="backend"><div class="card">
+<p><code>cd backend</code><br><code>npm run dev</code> — API on :8787<br><code>npm test</code> — backend API tests</p>
+<p class="muted">Deploy <code>backend/</code> to any Node 22+ host, then point the app (<code>EXPO_PUBLIC_API_URL</code>) and websites (<code>PALMY_COWBOY_API_URL</code>) at it so listings, offers and saved items are shared everywhere. Full notes in <code>backend/README.md</code> in the repo.</p></div>
+<div class="card" style="margin-top:16px"><h2>Backend status check</h2>
+<p class="muted">Runs against a locally started backend (port 8787). On GitHub Pages with no backend running this will honestly report “not reachable”.</p>
+<button class="btn ghost" id="healthBtn" type="button">Check backend /health</button>
+<p id="healthOut" class="muted" role="status">Not checked yet.</p></div></section>
+<section id="api"><h2>API routes</h2><div class="grid">
+<article class="card"><h3>Marketplace</h3><p class="muted"><code>GET /health</code> · <code>/api/listings</code> · offers · saved · categories · locations · stats</p></article>
+<article class="card"><h3>Social</h3><p class="muted">Conversations/messages · notifications · reviews · follows · search alerts · reports</p></article>
+<article class="card"><h3>Discovery</h3><p class="muted">Recommendations · price history · search</p></article>
+<article class="card"><h3>Auth — honest status</h3><p class="muted"><code>POST /api/auth/login</code> and <code>/api/auth/signup</code> return <code>501 auth_not_configured</code> until a real provider is connected. No fake logins. Payments are not connected yet.</p></article>
+</div><p><a class="btn small" href="docs.html">Docs</a> <a class="btn small ghost" href="run.html">Run it</a> <a class="btn small ghost" href="app.html">App</a></p></section>
+
+<footer>Palmy Cowboy · Palmy Flask LLC · © <span data-year></span> · Demo listings are marked DEMO. Real payments/auth are not connected yet.<br>
+<a href="marketplace.html">Marketplace</a> · <a href="sell.html">Sell</a> · <a href="saved.html">Saved</a> · <a href="offers.html">Offers</a> · <a href="messages.html">Messages</a> · <a href="app.html">App</a> · <a href="photos.html">Photos</a> · <a href="categories.html">Categories</a> · <a href="notifications.html">Notifications</a> · <a href="repos.html">Repos</a> · <a href="docs.html">Docs</a> · <a href="backend.html">Backend</a> · <a href="help.html">Help</a> · <a href="about.html">About</a> · <a href="run.html">Run it</a> · <a href="https://github.com/iimel3952-sketch/Cowboy">GitHub</a> · <a href="https://iimel3952-sketch.github.io/Cowboy/">Live site</a></footer>
+<script src="../js/app.js"></script>
+</body>
+</html>

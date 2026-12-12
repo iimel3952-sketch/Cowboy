@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketplace — Palmy Cowboy</title>
+<meta name="description" content="Palmy Cowboy Marketplace page: search, filter and sort cowboy boots, hats, bootcut jeans, shirts and belts; open a listing, save it, make an offer or message the seller.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">🤠 Palmy Cowboy</a>
+  <nav aria-label="Main"><a href="../index.html">Home</a><a href="marketplace.html" class="active" aria-current="page">Marketplace</a><a href="sell.html">Sell</a><a href="saved.html">Saved <span id="savedCount" class="pill">0</span></a><a href="offers.html">Offers</a><a href="messages.html">Messages</a><a href="app.html">App</a><a href="photos.html">Photos</a><a href="categories.html">Categories</a><a href="notifications.html">Notifications</a><a href="repos.html">Repos</a><a href="docs.html">Docs</a><a href="backend.html">Backend</a><a href="help.html">Help</a><a href="about.html">About</a><a href="run.html">Run it</a></nav>
+</header>
+
+<main class="pagehead"><span class="tag">Marketplace page</span><h1>Marketplace</h1>
+<p class="muted">Search, filter by category, size-8 boots only, sort by price or name. Open a listing to save it, make an offer, or message the seller. Seed listings are marked DEMO.</p></main>
+<section id="marketplace">
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search boots, hats, size 8…" aria-label="Search listings">
+    <select id="sort" aria-label="Sort listings">
+      <option value="featured">Sort: Featured</option><option value="low">Price: low to high</option>
+      <option value="high">Price: high to low</option><option value="name">Name A–Z</option>
+    </select>
+    <label class="check"><input type="checkbox" id="size8"> Size 8 boots only</label>
+  </div>
+  <div id="categoryChips" class="chips" role="group" aria-label="Filter by category"></div>
+  <p id="resultCount" class="muted" role="status"></p>
+  <div id="listingGrid" class="grid"></div>
+  <p id="emptyState" class="card muted" hidden>No listings match. Clear the search or pick another category.</p>
+</section>
+<section id="detail" hidden><h2>Listing detail</h2><div id="detailCard" class="card detail"></div></section>
+<section id="categories"><h2>Categories</h2><div id="categoryGrid" class="grid"></div></section>
+
+<footer>Palmy Cowboy · Palmy Flask LLC · © <span data-year></span> · Demo listings are marked DEMO. Real payments/auth are not connected yet.<br>
+<a href="marketplace.html">Marketplace</a> · <a href="sell.html">Sell</a> · <a href="saved.html">Saved</a> · <a href="offers.html">Offers</a> · <a href="messages.html">Messages</a> · <a href="app.html">App</a> · <a href="photos.html">Photos</a> · <a href="categories.html">Categories</a> · <a href="notifications.html">Notifications</a> · <a href="repos.html">Repos</a> · <a href="docs.html">Docs</a> · <a href="backend.html">Backend</a> · <a href="help.html">Help</a> · <a href="about.html">About</a> · <a href="run.html">Run it</a> · <a href="https://github.com/iimel3952-sketch/Cowboy">GitHub</a> · <a href="https://iimel3952-sketch.github.io/Cowboy/">Live site</a></footer>
+<script src="../js/app.js"></script>
+</body>
+</html>

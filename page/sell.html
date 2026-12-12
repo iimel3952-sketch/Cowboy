@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell — Palmy Cowboy</title>
+<meta name="description" content="Palmy Cowboy Sell page: post a cowboy boots, hats, jeans, shirts or belts listing and manage your listings.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">🤠 Palmy Cowboy</a>
+  <nav aria-label="Main"><a href="../index.html">Home</a><a href="marketplace.html">Marketplace</a><a href="sell.html" class="active" aria-current="page">Sell</a><a href="saved.html">Saved <span id="savedCount" class="pill">0</span></a><a href="offers.html">Offers</a><a href="messages.html">Messages</a><a href="app.html">App</a><a href="photos.html">Photos</a><a href="categories.html">Categories</a><a href="notifications.html">Notifications</a><a href="repos.html">Repos</a><a href="docs.html">Docs</a><a href="backend.html">Backend</a><a href="help.html">Help</a><a href="about.html">About</a><a href="run.html">Run it</a></nav>
+</header>
+
+<main class="pagehead"><span class="tag">Sell page</span><h1>Sell — post a listing</h1>
+<p class="muted">Your listing appears on the <a href="marketplace.html">Marketplace</a> page and under Your listings below. Stored in this browser until the shared <code>backend/</code> API is deployed — no fake account or checkout.</p></main>
+<section id="sell">
+  <form id="sellForm" class="card form">
+    <label>Title <input name="title" required maxlength="80" placeholder="e.g. Ariat Rambler boots"></label>
+    <label>Category <select name="category"><option>Boots</option><option>Hats</option><option>Bootcut jeans</option><option>Shirts</option><option>Belts</option></select></label>
+    <label>Price (USD, blank = see store) <input name="price" type="number" min="0" step="0.01" placeholder="151.96"></label>
+    <label>Size <input name="size" maxlength="20" placeholder="8"></label>
+    <label>Condition <select name="condition"><option>New</option><option>Like new</option><option>Good</option><option>Used</option></select></label>
+    <label>Location <input name="location" maxlength="60" placeholder="Gulf Breeze, FL"></label>
+    <label class="wide">Description <textarea name="description" rows="3" maxlength="500" placeholder="Toe shape, wear, pickup or shipping…"></textarea></label>
+    <button class="btn" type="submit">Post listing</button>
+    <p id="sellMsg" class="muted" role="status"></p>
+  </form>
+  <h2>Your listings</h2><div id="myListings" class="grid"></div>
+</section>
+<section><h2>How selling works</h2><div class="grid">
+<article class="card"><h3>1. Post it here</h3><p class="muted">Title, category, price, size, condition, location, description.</p></article>
+<article class="card"><h3>2. Buyers find it</h3><p class="muted">It shows in <a href="marketplace.html">Marketplace</a> search, category chips and sort right away.</p></article>
+<article class="card"><h3>3. Offers + messages</h3><p class="muted">Offers land on the <a href="offers.html">Offers</a> page; conversations on <a href="messages.html">Messages</a>. Payments are not connected yet — accepting an offer only marks a listing reserved.</p></article>
+</div></section>
+
+<footer>Palmy Cowboy · Palmy Flask LLC · © <span data-year></span> · Demo listings are marked DEMO. Real payments/auth are not connected yet.<br>
+<a href="marketplace.html">Marketplace</a> · <a href="sell.html">Sell</a> · <a href="saved.html">Saved</a> · <a href="offers.html">Offers</a> · <a href="messages.html">Messages</a> · <a href="app.html">App</a> · <a href="photos.html">Photos</a> · <a href="categories.html">Categories</a> · <a href="notifications.html">Notifications</a> · <a href="repos.html">Repos</a> · <a href="docs.html">Docs</a> · <a href="backend.html">Backend</a> · <a href="help.html">Help</a> · <a href="about.html">About</a> · <a href="run.html">Run it</a> · <a href="https://github.com/iimel3952-sketch/Cowboy">GitHub</a> · <a href="https://iimel3952-sketch.github.io/Cowboy/">Live site</a></footer>
+<script src="../js/app.js"></script>
+</body>
+</html>
