@@ -1,4 +1,4 @@
-# 🤠 Palmy Cowboy — Explainer Website
+# 🤠 Palmy Cowboy — Multi-Page Marketplace Website
 
 [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-2ea44f)](https://iimel3952-sketch.github.io/Cowboy/)
 [![Last commit](https://img.shields.io/github/last-commit/iimel3952-sketch/Cowboy)](https://github.com/iimel3952-sketch/Cowboy/commits/main)
@@ -6,10 +6,39 @@
 [![Node](https://img.shields.io/badge/Node-22%2B-339933?logo=node.js&logoColor=white)](backend/README.md)
 [![License](https://img.shields.io/badge/license-Palmy%20Flask%20LLC-blue)](LICENSE.md)
 
-Explainer website for **Palmy Cowboy** — the marketplace for cowboy boots,
-hats, bootcut jeans, shirts and belts. This site lists every Palmy Cowboy
-GitHub repo and explains how the app, the websites and the shared backend
-work together, with photos and a GIF.
+Full **multi-page** marketplace website for **Palmy Cowboy** — the marketplace
+for cowboy boots, hats, bootcut jeans, shirts and belts. **Not a landing page
+and not one long anchored page:** every screen is its own HTML page, all
+sharing `css/style.css`, `js/app.js` and the `backend/` API folder. It also
+lists every Palmy Cowboy GitHub repo and explains how the app, the websites
+and the shared backend work together, with photos and a GIF.
+
+## 📄 Pages (separate screens)
+
+| Page | What it does |
+| --- | --- |
+| [`index.html`](index.html) | Home — stats, screen directory, categories, featured listings, app + websites, honest status |
+| [`page/marketplace.html`](page/marketplace.html) | Marketplace — search, category chips, size-8 filter, sort, listing detail, save / offer / message |
+| [`page/sell.html`](page/sell.html) | Sell — post a listing + your listings |
+| [`page/saved.html`](page/saved.html) | Saved listings (persist across pages/reloads) |
+| [`page/offers.html`](page/offers.html) | Your offers, status, withdraw |
+| [`page/messages.html`](page/messages.html) | Seller conversations + replies |
+| [`page/app.html`](page/app.html) | App — Expo screens, Expo Go test steps, honest store status |
+| [`page/photos.html`](page/photos.html) | Photos — real product photos, searchable, linked to listings |
+| [`page/categories.html`](page/categories.html) | Categories — boots / hats / jeans / shirts / belts with counts |
+| [`page/notifications.html`](page/notifications.html) | Notifications — saved, offers and messages at a glance |
+| [`page/repos.html`](page/repos.html) | All four Palmy Cowboy GitHub repos, searchable |
+| [`page/docs.html`](page/docs.html) | Docs search, architecture, photos, honest status |
+| [`page/backend.html`](page/backend.html) | Backend — API routes, run commands, `/health` check |
+| [`page/help.html`](page/help.html) | Help — searchable buying/selling/offers answers |
+| [`page/about.html`](page/about.html) | About / Find us — YouTube (Gabe Farrell Productions + Truck Hour), Threads @iimel3952, GitHub repos, honest links |
+| [`page/run.html`](page/run.html) | Run website/tests/backend/app + backend `/health` check |
+
+Deep links work too: `page/marketplace.html?cat=Boots`, `page/marketplace.html?open=ariat-rambler`.
+
+`index.html` stays at the repo root (GitHub Pages entry); every other page
+lives in the `page/` folder and links back with `../css/style.css`,
+`../js/app.js`, `../assets/…` and `../index.html`.
 
 ## 🌐 Live link
 
@@ -30,7 +59,7 @@ work together, with photos and a GIF.
   [`backend/`](backend/README.md): listings, offers, saved items, messages,
   notifications, reviews, follows, search alerts, reports, recommendations
   and price history, with tests
-- **No build step** — plain `index.html` + `css/` + `js/`, served as-is by
+- **No build step** — plain HTML pages + `css/` + `js/`, served as-is by
   GitHub Pages
 
 ## 📸 Photos
@@ -47,7 +76,7 @@ work together, with photos and a GIF.
 
 | Repo | What it is |
 | --- | --- |
-| [Cowboy](https://github.com/iimel3952-sketch/Cowboy) | **This repo** — the explainer website, live at https://iimel3952-sketch.github.io/Cowboy/ |
+| [Cowboy](https://github.com/iimel3952-sketch/Cowboy) | **This repo** — the multi-page marketplace + docs website, live at https://iimel3952-sketch.github.io/Cowboy/ |
 | [Palmy-Cowboy-App](https://github.com/iimel3952-sketch/Palmy-Cowboy-App) | Expo (React Native) marketplace app — Shop / Sell / Saved / Menu, on-device SQLite, `backend/` folder inside |
 | [Palmy-Cowboy-Website](https://github.com/iimel3952-sketch/Palmy-Cowboy-Website) | Marketplace website — catalog of real store products, `backend/` folder inside |
 | [Palmy-Cowboy-Main-Website](https://github.com/iimel3952-sketch/Palmy-Cowboy-Main-Website) | Main public site — shop front door, categories, app + marketplace links |
