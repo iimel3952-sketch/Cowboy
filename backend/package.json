@@ -1,0 +1,15 @@
+{
+  "description": "Palmy Cowboy API: listings, offers, saved, messages, notifications, reviews, follows, search alerts, reports. Zero dependencies, Node 22+ built-in SQLite.",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "src/server.js",
+  "name": "palmy-cowboy-backend",
+  "private": true,
+  "scripts": {
+    "dev": "ALLOW_DEV_USER_HEADER=1 node src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test test/api.test.js test/marketplace.test.js test/social.test.js test/discovery.test.js"
+  },
+  "version": "1.1.0"
+}
