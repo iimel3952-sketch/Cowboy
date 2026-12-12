@@ -1,0 +1,53 @@
+{
+  "note": "Real product photos for the cowboy/ folder. Files live in cowboy/photos/ and are mirrored in ../assets/ (the copies GitHub Pages serves today); listings.json img paths point at ../assets/ so the live site never 404s an image.",
+  "photos": [
+    {
+      "file": "boot-rambler.jpg",
+      "path": "photos/boot-rambler.jpg",
+      "servedFrom": "assets/boot-rambler.jpg",
+      "category": "Boots",
+      "listingId": "ariat-rambler",
+      "alt": "Ariat Rambler \u2014 size 8 spotlight"
+    },
+    {
+      "file": "boot-dusty.jpg",
+      "path": "photos/boot-dusty.jpg",
+      "servedFrom": "assets/boot-dusty.jpg",
+      "category": "Boots",
+      "listingId": "tecovas-dusty",
+      "alt": "Tecovas Dusty"
+    },
+    {
+      "file": "hat-amarillo.jpg",
+      "path": "photos/hat-amarillo.jpg",
+      "servedFrom": "assets/hat-amarillo.jpg",
+      "category": "Hats",
+      "listingId": "amarillo-hat",
+      "alt": "Amarillo Hat"
+    },
+    {
+      "file": "jean-admiral.jpg",
+      "path": "photos/jean-admiral.jpg",
+      "servedFrom": "assets/jean-admiral.jpg",
+      "category": "Bootcut jeans",
+      "listingId": "admiral-jeans",
+      "alt": "Admiral Bootcut Jeans"
+    },
+    {
+      "file": "shirt-ariat-team.jpg",
+      "path": "photos/shirt-ariat-team.jpg",
+      "servedFrom": "assets/shirt-ariat-team.jpg",
+      "category": "Shirts",
+      "listingId": "ariat-team-shirt",
+      "alt": "Ariat Team Shirt"
+    },
+    {
+      "file": "belt-tooled.jpg",
+      "path": "photos/belt-tooled.jpg",
+      "servedFrom": "assets/belt-tooled.jpg",
+      "category": "Belts",
+      "listingId": "tooled-belt",
+      "alt": "Tooled Belt"
+    }
+  ]
+}

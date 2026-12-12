@@ -1,0 +1,34 @@
+{
+  "categories": [
+    {
+      "blurb": "Western and work boots, including the size-8 spotlight.",
+      "icon": "\ud83e\udd7e",
+      "name": "Boots",
+      "page": "pages/boots.html"
+    },
+    {
+      "blurb": "Cowboy hats for sun, rodeo and everyday wear.",
+      "icon": "\ud83e\udd20",
+      "name": "Hats",
+      "page": "pages/hats.html"
+    },
+    {
+      "blurb": "Denim cut to sit right over a boot shaft.",
+      "icon": "\ud83d\udc56",
+      "name": "Bootcut jeans",
+      "page": "pages/jeans.html"
+    },
+    {
+      "blurb": "Western shirts, snap buttons and team styles.",
+      "icon": "\ud83d\udc54",
+      "name": "Shirts",
+      "page": "pages/shirts.html"
+    },
+    {
+      "blurb": "Tooled leather and everyday belts.",
+      "icon": "\ud83e\udea2",
+      "name": "Belts",
+      "page": "pages/belts.html"
+    }
+  ]
+}
