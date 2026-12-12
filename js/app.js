@@ -1,8 +1,11 @@
 "use strict";
-/* Palmy Cowboy — full marketplace + docs website logic.
+/* Palmy Cowboy — full MULTI-PAGE marketplace + docs website logic.
+   Separate pages: index / marketplace / sell / saved / offers / messages /
+   repos / docs / run — all share this file and css/style.css.
    Catalog is embedded so GitHub Pages works with no server.
    Saves / offers / messages / your listings persist in localStorage
-   until the shared backend/ API is deployed. No fake auth or payments. */
+   (shared across every page) until the shared backend/ API is deployed.
+   No fake auth or payments. Every render guards for its page's elements. */
 
 const CATALOG = [
   { id: "ariat-rambler", title: "Ariat Rambler", category: "Boots", price: 151.96, size: "8", condition: "New", location: "Gulf Breeze, FL", img: "assets/boot-rambler.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Boots · Size 8 spotlight. Round toe, all-day wear pick." },
@@ -14,18 +17,18 @@ const CATALOG = [
 ];
 
 const REPOS = [
-  ["Cowboy", "https://github.com/iimel3952-sketch/Cowboy", "This marketplace + docs website — index.html + css/ + js/ + backend/, live on GitHub Pages."],
+  ["Cowboy", "https://github.com/iimel3952-sketch/Cowboy", "This multi-page marketplace + docs website — index/marketplace/sell/saved/offers/messages/repos/docs/run pages + css/ + js/ + backend/, live on GitHub Pages."],
   ["Palmy-Cowboy-App", "https://github.com/iimel3952-sketch/Palmy-Cowboy-App", "Expo mobile app — Shop / Sell / Saved / Menu, marketplace screens, on-device SQLite, backend/ folder inside."],
   ["Palmy-Cowboy-Website", "https://github.com/iimel3952-sketch/Palmy-Cowboy-Website", "Marketplace website — catalog of real store products, marketplace screens, backend/ folder inside."],
   ["Palmy-Cowboy-Main-Website", "https://github.com/iimel3952-sketch/Palmy-Cowboy-Main-Website", "Main public site — shop front door, categories, app + marketplace links."]
 ];
 
 const DOCS = [
-  ["Marketplace screens", "Browse, search, filter by category, size-8 boots filter, sort by price/name, listing detail, similar items by category."],
+  ["Marketplace screens", "Marketplace page: browse, search, filter by category, size-8 boots filter, sort by price/name, listing detail, similar items by category."],
   ["Sell a listing", "Post title, category, price, size, condition, location and description. Your listing appears in Marketplace and Your listings, stored in this browser until the backend is deployed."],
-  ["Saved items", "Save any listing; the Saved section and nav count update instantly and persist across reloads (localStorage today, GET/POST /api/saved on the backend)."],
+  ["Saved items", "Save any listing; the Saved page and nav count update instantly and persist across reloads (localStorage today, GET/POST /api/saved on the backend)."],
   ["Offers", "Make an offer from a listing. Offers list shows amount and status; withdraw anytime. Accepting only marks a listing reserved — payments are not connected yet."],
-  ["Messages", "Message a seller from a listing; threads live in the Messages section. Backend equivalent: POST /api/conversations and /api/conversations/:id/messages."],
+  ["Messages", "Message a seller from a listing; threads live on the Messages page. Backend equivalent: POST /api/conversations and /api/conversations/:id/messages."],
   ["Backend API", "backend/ is a zero-dependency Node 22+ API: GET /health, /api/listings, offers, saved, categories, locations, stats, conversations, notifications, reviews, follows, search alerts, reports, recommendations, price history. Run: cd backend && npm run dev (port 8787)."],
   ["Auth — honest status", "Real sign-in is not connected yet. POST /api/auth/login and /api/auth/signup return 501 auth_not_configured. There are no fake logins on this site."],
   ["App testing", "Expo app: npx expo start --port 8083 --tunnel, then open in Expo Go. Set EXPO_PUBLIC_API_URL once the backend is deployed."],
@@ -72,9 +75,9 @@ function listingCard(l) {
 }
 
 function visibleListings() {
-  const q = $("#search").value.trim().toLowerCase();
-  const size8 = $("#size8").checked;
-  const sort = $("#sort").value;
+  const q = ($("#search")?.value || "").trim().toLowerCase();
+  const size8 = $("#size8")?.checked || false;
+  const sort = $("#sort")?.value || "featured";
   let list = allListings().filter((l) =>
     (activeCategory === "All" || l.category === activeCategory) &&
     (!size8 || (l.category === "Boots" && String(l.size) === "8")) &&
@@ -88,18 +91,18 @@ function visibleListings() {
 function renderStats() {
   const list = allListings();
   const cats = new Set(list.map((l) => l.category)).size;
-  $("#stats").innerHTML = [
+  if ($("#stats")) $("#stats").innerHTML = [
     [list.length, "listings"], [cats, "categories"], [saved.size, "saved"],
     [offers.length, "offers"], [threads.length, "conversations"], [REPOS.length, "GitHub repos"]
   ].map(([n, label]) => `<div class="stat"><b>${n}</b><span>${label}</span></div>`).join("");
-  $("#savedCount").textContent = saved.size;
+  document.querySelectorAll("#savedCount").forEach((el) => { el.textContent = saved.size; });
 }
 
 function renderChips() {
   const cats = ["All", ...new Set(allListings().map((l) => l.category))];
-  $("#categoryChips").innerHTML = cats.map((c) =>
+  if ($("#categoryChips")) $("#categoryChips").innerHTML = cats.map((c) =>
     `<button class="chip${c === activeCategory ? " active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-  $("#categoryGrid").innerHTML = cats.slice(1).map((c) => {
+  if ($("#categoryGrid")) $("#categoryGrid").innerHTML = cats.slice(1).map((c) => {
     const items = allListings().filter((l) => l.category === c);
     const priced = items.filter((l) => l.price != null).map((l) => l.price);
     return `<article class="card"><h3>${esc(c)}</h3>
@@ -109,6 +112,7 @@ function renderChips() {
 }
 
 function renderMarketplace() {
+  if (!$("#listingGrid")) return;
   const list = visibleListings();
   $("#listingGrid").innerHTML = list.map(listingCard).join("");
   $("#emptyState").hidden = list.length > 0;
@@ -116,18 +120,21 @@ function renderMarketplace() {
 }
 
 function renderSaved() {
+  if (!$("#savedGrid")) return;
   const list = allListings().filter((l) => saved.has(l.id));
   $("#savedGrid").innerHTML = list.map(listingCard).join("");
   $("#savedEmpty").hidden = list.length > 0;
 }
 
 function renderMine() {
+  if (!$("#myListings")) return;
   $("#myListings").innerHTML = myListings.length
     ? myListings.map((l) => listingCard(l) + "").join("")
     : `<p class="card muted">You have not posted a listing yet.</p>`;
 }
 
 function renderOffers() {
+  if (!$("#offerList")) return;
   $("#offersEmpty").hidden = offers.length > 0;
   $("#offerList").innerHTML = offers.map((o, i) => `<div class="card">
     <h3>${money(o.amount)} — ${esc(o.title)}</h3>
@@ -137,6 +144,7 @@ function renderOffers() {
 }
 
 function renderThreads() {
+  if (!$("#threadList")) return;
   $("#messagesEmpty").hidden = threads.length > 0;
   $("#threadList").innerHTML = threads.map((t, i) => `<div class="card">
     <h3>${esc(t.title)} — ${esc(t.seller)}</h3>
@@ -148,6 +156,7 @@ function renderThreads() {
 function openDetail(id) {
   const l = byId(id);
   if (!l) return;
+  if (!$("#detail")) { location.href = "marketplace.html?open=" + encodeURIComponent(id); return; }
   selectedId = id;
   const similar = allListings().filter((x) => x.category === l.category && x.id !== l.id);
   $("#detail").hidden = false;
@@ -179,7 +188,7 @@ function openDetail(id) {
     const fd = new FormData(e.target);
     offers.unshift({ listingId: l.id, title: l.title, amount: Number(fd.get("amount")), message: fd.get("message"), status: "sent" });
     persist(); renderAll();
-    $("#detailMsg").textContent = "Offer sent — see the Offers section. Payments are not connected yet.";
+    $("#detailMsg").textContent = "Offer sent — see the Offers page (offers.html). Payments are not connected yet.";
   });
   $("#messageForm").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -188,19 +197,21 @@ function openDetail(id) {
     if (!t) { t = { listingId: l.id, title: l.title, seller: l.seller || "You", messages: [] }; threads.unshift(t); }
     t.messages.push({ from: "You", text });
     persist(); renderAll();
-    $("#detailMsg").textContent = "Message sent — see the Messages section.";
+    $("#detailMsg").textContent = "Message sent — see the Messages page (messages.html).";
   });
 }
 
 function renderRepos() {
-  const q = $("#repoSearch").value.trim().toLowerCase();
+  if (!$("#repoTable")) return;
+  const q = ($("#repoSearch")?.value || "").trim().toLowerCase();
   $("#repoTable").innerHTML = REPOS
     .filter(([name, , desc]) => !q || (name + " " + desc).toLowerCase().includes(q))
     .map(([name, url, desc]) => `<tr><td><a href="${url}">${esc(name)}</a></td><td>${esc(desc)}</td></tr>`).join("");
 }
 
 function renderDocs() {
-  const q = $("#docSearch").value.trim().toLowerCase();
+  if (!$("#docGrid")) return;
+  const q = ($("#docSearch")?.value || "").trim().toLowerCase();
   $("#docGrid").innerHTML = DOCS
     .filter(([t, b]) => !q || (t + " " + b).toLowerCase().includes(q))
     .map(([t, b]) => `<article class="card"><h3>${esc(t)}</h3><p class="muted">${esc(b)}</p></article>`).join("")
@@ -208,6 +219,7 @@ function renderDocs() {
 }
 
 function renderPhotos() {
+  if (!$("#photoGrid")) return;
   $("#photoGrid").innerHTML = CATALOG.map((l) => `<article class="card">
     <img src="${esc(l.img)}" alt="${esc(l.title)}"><h3>${esc(l.title)}</h3>
     <p class="muted">${esc(l.category)}${l.size ? " · Size " + esc(l.size) + " spotlight" : ""}</p>
@@ -215,9 +227,14 @@ function renderPhotos() {
     <button class="btn small" data-open="${esc(l.id)}">Open listing</button></article>`).join("");
 }
 
+function renderFeatured() {
+  if (!$("#featuredGrid")) return;
+  $("#featuredGrid").innerHTML = allListings().slice(0, 6).map(listingCard).join("");
+}
+
 function renderAll() {
   renderStats(); renderChips(); renderMarketplace(); renderSaved();
-  renderMine(); renderOffers(); renderThreads(); renderRepos(); renderDocs(); renderPhotos();
+  renderMine(); renderOffers(); renderThreads(); renderRepos(); renderDocs(); renderPhotos(); renderFeatured();
 }
 
 document.addEventListener("click", (e) => {
@@ -227,14 +244,15 @@ document.addEventListener("click", (e) => {
   if (save) {
     saved.has(save.dataset.save) ? saved.delete(save.dataset.save) : saved.add(save.dataset.save);
     persist(); renderAll();
-    if (selectedId && !$("#detail").hidden) openDetail(selectedId);
+    if (selectedId && $("#detail") && !$("#detail").hidden) openDetail(selectedId);
     return;
   }
   const chip = e.target.closest("[data-cat]");
   if (chip) {
+    if (!$("#listingGrid")) { location.href = "marketplace.html?cat=" + encodeURIComponent(chip.dataset.cat); return; }
     activeCategory = chip.dataset.cat;
     renderChips(); renderMarketplace();
-    $("#marketplace").scrollIntoView({ behavior: "smooth" });
+    $("#marketplace")?.scrollIntoView({ behavior: "smooth" });
     return;
   }
   const withdraw = e.target.closest("[data-withdraw]");
@@ -250,13 +268,13 @@ document.addEventListener("submit", (e) => {
   }
 });
 
-$("#search").addEventListener("input", renderMarketplace);
-$("#sort").addEventListener("change", renderMarketplace);
-$("#size8").addEventListener("change", renderMarketplace);
-$("#repoSearch").addEventListener("input", renderRepos);
-$("#docSearch").addEventListener("input", renderDocs);
+$("#search")?.addEventListener("input", renderMarketplace);
+$("#sort")?.addEventListener("change", renderMarketplace);
+$("#size8")?.addEventListener("change", renderMarketplace);
+$("#repoSearch")?.addEventListener("input", renderRepos);
+$("#docSearch")?.addEventListener("input", renderDocs);
 
-$("#sellForm").addEventListener("submit", (e) => {
+$("#sellForm")?.addEventListener("submit", (e) => {
   e.preventDefault();
   const fd = new FormData(e.target);
   const price = fd.get("price");
@@ -268,10 +286,10 @@ $("#sellForm").addEventListener("submit", (e) => {
   };
   myListings.unshift(listing);
   persist(); renderAll(); e.target.reset();
-  $("#sellMsg").textContent = "Posted: " + listing.title + " — now in Marketplace and Your listings (stored in this browser until the backend is deployed).";
+  $("#sellMsg").textContent = "Posted: " + listing.title + " — now on the Marketplace page and in Your listings below (stored in this browser until the backend is deployed).";
 });
 
-$("#healthBtn").addEventListener("click", async () => {
+$("#healthBtn")?.addEventListener("click", async () => {
   const out = $("#healthOut");
   out.textContent = "Checking http://localhost:8787/health …";
   try {
@@ -284,4 +302,8 @@ $("#healthBtn").addEventListener("click", async () => {
 });
 
 document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+const params = new URLSearchParams(location.search);
+if (params.get("cat")) activeCategory = params.get("cat");
+if (params.get("q") && $("#search")) $("#search").value = params.get("q");
 renderAll();
+if (params.get("open")) openDetail(params.get("open"));
