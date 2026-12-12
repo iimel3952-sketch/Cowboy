@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cowboy — Palmy Cowboy</title>
+<meta name="description" content="The cowboy/ folder of the Palmy Cowboy repo: marketplace, sell, saved, size guide and help pages with real css/, js/, data/ and docs/ — boots, hats, bootcut jeans, shirts and belts.">
+<link rel="stylesheet" href="css/cowboy.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<div id="cowboyNav"></div>
+<noscript><p style="padding:16px 20px">Pages: <a href="pages/marketplace.html">Marketplace</a> · <a href="pages/boots.html">Boots</a> · <a href="pages/hats.html">Hats</a> · <a href="pages/jeans.html">Jeans</a> · <a href="pages/shirts.html">Shirts</a> · <a href="pages/belts.html">Belts</a> · <a href="pages/sell.html">Sell</a> · <a href="pages/saved.html">Saved</a> · <a href="pages/size-guide.html">Size guide</a> · <a href="pages/help.html">Help</a> · <a href="../index.html">Main site</a></p></noscript>
+
+<main class="hero">
+  <span class="tag">cowboy/ folder — pages + css + js + data + docs</span>
+  <h1>Boots, hats and bootcut jeans, one folder deep.</h1>
+  <p class="muted">This is the <code>cowboy/</code> section of the Palmy Cowboy repo: its own
+  <a href="pages/marketplace.html">Marketplace</a>, <a href="pages/sell.html">Sell</a>,
+  <a href="pages/saved.html">Saved</a>, <a href="pages/size-guide.html">Size guide</a> and
+  <a href="pages/help.html">Help</a> pages, powered by <code>css/</code>, <code>js/</code> and
+  <code>data/*.json</code> in this folder. Saved items, offers, messages and your listings are
+  shared with the <a href="../index.html">main Cowboy site</a> (same browser storage) until the
+  shared backend is deployed. Seed listings are marked DEMO; no fake checkout.</p>
+  <div class="stats" id="stats" aria-label="Marketplace stats"></div>
+  <p><img src="../assets/palmy-cowboy.gif" alt="Palmy Cowboy slideshow of boots, hats and jeans" style="width:100%;border-radius:20px;border:1px solid var(--line)"></p>
+</main>
+
+<section>
+  <h2>Categories</h2>
+  <div id="categoryGrid" class="grid"></div>
+</section>
+
+<section>
+  <h2>Featured listings</h2>
+  <div id="featuredGrid" class="grid"></div>
+  <p><a class="btn" href="pages/marketplace.html">Browse the full Marketplace →</a></p>
+</section>
+
+<section>
+  <h2>Inside this folder</h2>
+  <div class="grid">
+    <article class="card"><h3>📄 pages/</h3><p class="muted">boots, hats, jeans, shirts, belts, marketplace, listing, sell, saved, size-guide and help — separate screens, deep-linkable (<code>pages/boots.html</code>, <code>pages/marketplace.html?cat=Boots</code>).</p></article>
+    <article class="card"><h3>📸 photos/</h3><p class="muted">Real product photos for every category, with <code>data/photos.json</code> as the manifest (file, category, listing, alt text).</p></article>
+    <article class="card"><h3>🎨 css/</h3><p class="muted"><code>cowboy.css</code> (dark western theme, responsive) and <code>print.css</code> for paper size charts.</p></article>
+    <article class="card"><h3>⚙️ js/</h3><p class="muted">format, filters, validate (pure, unit-tested), store, nav, catalog, plus one script per page.</p></article>
+    <article class="card"><h3>🗂️ data/</h3><p class="muted"><code>listings.json</code>, <code>categories.json</code>, <code>photos.json</code>, <code>size-guide.json</code>, <code>help.json</code> — edit the JSON, the pages update.</p></article>
+    <article class="card"><h3>📖 docs/</h3><p class="muted">How this folder works, the data format, running locally, and backend notes.</p></article>
+    <article class="card"><h3>✅ test/</h3><p class="muted"><code>node --test cowboy/test/*.test.js</code> checks the data files and the filter/validate logic.</p></article>
+  </div>
+</section>
+
+<div id="cowboyFooter"></div>
+<script src="js/format.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/store.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
