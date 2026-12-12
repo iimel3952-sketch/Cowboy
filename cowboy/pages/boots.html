@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boots — Palmy Cowboy</title>
+<meta name="description" content="Boots at Palmy Cowboy: Western and work boots, including the size-8 spotlight. Try the size guide before you buy. Real listings from cowboy/data/listings.json, photos in cowboy/photos/.">
+<link rel="stylesheet" href="../css/cowboy.css">
+<link rel="stylesheet" href="../css/print.css">
+</head>
+<body data-category="Boots" data-slug="boots">
+<div id="cowboyNav"></div>
+<main class="hero">
+  <span class="tag">cowboy/pages/boots.html</span>
+  <h1>🥾 Boots</h1>
+  <p class="muted">Western and work boots, including the size-8 spotlight. Try the size guide before you buy. Seed listings are marked DEMO; saved items and
+  listings you post are shared with the main Cowboy site. No fake checkout —
+  real payments/auth are not connected yet.</p>
+  <p><a class="btn small" href="size-guide.html">Boot size guide</a> <a class="btn small ghost" href="marketplace.html?cat=Boots&size8=1">Size-8 boots only</a></p>
+  <div id="categoryPhoto"></div>
+  <p class="muted" id="categoryCount">Loading listings…</p>
+  <label>Sort
+    <select id="categorySort">
+      <option value="featured">Featured</option>
+      <option value="price-asc">Price: low to high</option>
+      <option value="price-desc">Price: high to low</option>
+      <option value="name">Title A–Z</option>
+    </select>
+  </label>
+</main>
+<section>
+  <div id="categoryGrid" class="grid"></div>
+  <h2>More cowboy things</h2>
+  <p id="otherCategories"></p>
+  <p><a class="btn" href="marketplace.html?cat=Boots">Open Boots in the Marketplace →</a></p>
+</section>
+<div id="cowboyFooter"></div>
+<script src="../js/format.js"></script>
+<script src="../js/filters.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/nav.js"></script>
+<script src="../js/catalog.js"></script>
+<script src="../js/category.js"></script>
+</body>
+</html>
