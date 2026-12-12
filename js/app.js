@@ -1,23 +1,30 @@
 "use strict";
 /* Palmy Cowboy — full MULTI-PAGE marketplace + docs website logic.
-   Separate pages: index / marketplace / sell / saved / offers / messages /
-   repos / docs / run — all share this file and css/style.css.
+   Separate pages: index.html at root, the rest in page/ (marketplace / sell / saved / offers / messages /
+   app / photos / categories / notifications / repos / docs / backend /
+   help / run — all share this file and css/style.css.
    Catalog is embedded so GitHub Pages works with no server.
    Saves / offers / messages / your listings persist in localStorage
    (shared across every page) until the shared backend/ API is deployed.
    No fake auth or payments. Every render guards for its page's elements. */
 
+// index.html lives at the repo root; every other page lives in page/.
+// Prefixes keep assets/ and page links correct from both levels.
+const IN_PAGE_FOLDER = /\/page\/[^/]*$/.test(location.pathname);
+const ROOT_PREFIX = IN_PAGE_FOLDER ? "../" : "";
+const PAGE_PREFIX = IN_PAGE_FOLDER ? "" : "page/";
+
 const CATALOG = [
-  { id: "ariat-rambler", title: "Ariat Rambler", category: "Boots", price: 151.96, size: "8", condition: "New", location: "Gulf Breeze, FL", img: "assets/boot-rambler.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Boots · Size 8 spotlight. Round toe, all-day wear pick." },
-  { id: "tecovas-dusty", title: "Tecovas Dusty", category: "Boots", price: 236, size: "", condition: "New", location: "Gulf Breeze, FL", img: "assets/boot-dusty.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Boots. Classic western profile." },
-  { id: "amarillo-hat", title: "Amarillo Hat", category: "Hats", price: null, size: "", condition: "New", location: "Gulf Breeze, FL", img: "assets/hat-amarillo.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Hats. See store for price and sizes." },
-  { id: "admiral-jeans", title: "Admiral Bootcut Jeans", category: "Bootcut jeans", price: null, size: "", condition: "New", location: "Gulf Breeze, FL", img: "assets/jean-admiral.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Bootcut jeans that sit right over boots." },
-  { id: "ariat-team-shirt", title: "Ariat Team Shirt", category: "Shirts", price: null, size: "", condition: "New", location: "Gulf Breeze, FL", img: "assets/shirt-ariat-team.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Shirts. See store for price and sizes." },
-  { id: "tooled-belt", title: "Tooled Belt", category: "Belts", price: null, size: "", condition: "New", location: "Gulf Breeze, FL", img: "assets/belt-tooled.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Belts. Tooled leather look." }
+  { id: "ariat-rambler", title: "Ariat Rambler", category: "Boots", price: 151.96, size: "8", condition: "New", location: "Gulf Breeze, FL", img: ROOT_PREFIX + "assets/boot-rambler.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Boots · Size 8 spotlight. Round toe, all-day wear pick." },
+  { id: "tecovas-dusty", title: "Tecovas Dusty", category: "Boots", price: 236, size: "", condition: "New", location: "Gulf Breeze, FL", img: ROOT_PREFIX + "assets/boot-dusty.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Boots. Classic western profile." },
+  { id: "amarillo-hat", title: "Amarillo Hat", category: "Hats", price: null, size: "", condition: "New", location: "Gulf Breeze, FL", img: ROOT_PREFIX + "assets/hat-amarillo.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Hats. See store for price and sizes." },
+  { id: "admiral-jeans", title: "Admiral Bootcut Jeans", category: "Bootcut jeans", price: null, size: "", condition: "New", location: "Gulf Breeze, FL", img: ROOT_PREFIX + "assets/jean-admiral.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Bootcut jeans that sit right over boots." },
+  { id: "ariat-team-shirt", title: "Ariat Team Shirt", category: "Shirts", price: null, size: "", condition: "New", location: "Gulf Breeze, FL", img: ROOT_PREFIX + "assets/shirt-ariat-team.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Shirts. See store for price and sizes." },
+  { id: "tooled-belt", title: "Tooled Belt", category: "Belts", price: null, size: "", condition: "New", location: "Gulf Breeze, FL", img: ROOT_PREFIX + "assets/belt-tooled.jpg", seller: "Palmy Cowboy", demo: true, blurb: "Belts. Tooled leather look." }
 ];
 
 const REPOS = [
-  ["Cowboy", "https://github.com/iimel3952-sketch/Cowboy", "This multi-page marketplace + docs website — index/marketplace/sell/saved/offers/messages/repos/docs/run pages + css/ + js/ + backend/, live on GitHub Pages."],
+  ["Cowboy", "https://github.com/iimel3952-sketch/Cowboy", "This multi-page marketplace + docs website — index/marketplace/sell/saved/offers/messages/app/photos/categories/notifications/repos/docs/backend/help/run pages + css/ + js/ + backend/, live on GitHub Pages."],
   ["Palmy-Cowboy-App", "https://github.com/iimel3952-sketch/Palmy-Cowboy-App", "Expo mobile app — Shop / Sell / Saved / Menu, marketplace screens, on-device SQLite, backend/ folder inside."],
   ["Palmy-Cowboy-Website", "https://github.com/iimel3952-sketch/Palmy-Cowboy-Website", "Marketplace website — catalog of real store products, marketplace screens, backend/ folder inside."],
   ["Palmy-Cowboy-Main-Website", "https://github.com/iimel3952-sketch/Palmy-Cowboy-Main-Website", "Main public site — shop front door, categories, app + marketplace links."]
@@ -32,7 +39,23 @@ const DOCS = [
   ["Backend API", "backend/ is a zero-dependency Node 22+ API: GET /health, /api/listings, offers, saved, categories, locations, stats, conversations, notifications, reviews, follows, search alerts, reports, recommendations, price history. Run: cd backend && npm run dev (port 8787)."],
   ["Auth — honest status", "Real sign-in is not connected yet. POST /api/auth/login and /api/auth/signup return 501 auth_not_configured. There are no fake logins on this site."],
   ["App testing", "Expo app: npx expo start --port 8083 --tunnel, then open in Expo Go. Set EXPO_PUBLIC_API_URL once the backend is deployed."],
-  ["Deploying the backend", "Deploy backend/ to any Node 22+ host, then point the app (EXPO_PUBLIC_API_URL) and websites (PALMY_COWBOY_API_URL) at it so listings, offers and saved items are shared everywhere."]
+  ["Deploying the backend", "Deploy backend/ to any Node 22+ host, then point the app (EXPO_PUBLIC_API_URL) and websites (PALMY_COWBOY_API_URL) at it so listings, offers and saved items are shared everywhere."],
+  ["App page", "page/app.html: Expo app screens (Shop / Sell / Saved / Menu), Expo Go test steps (npx expo start --port 8083 --tunnel) and honest store status — no fake store buttons."],
+  ["Photos page", "page/photos.html: real product photos, searchable; open any photo to jump to its Marketplace listing."],
+  ["Categories page", "page/categories.html: boots, hats, bootcut jeans, shirts and belts with listing counts; pick one to browse it in the Marketplace."],
+  ["Notifications page", "page/notifications.html: saved items, offers and conversations at a glance (this browser today, backend notifications API once deployed)."],
+  ["Backend page", "page/backend.html: backend/ API routes, run commands and a live /health check against a locally started backend."],
+  ["Help page", "page/help.html: searchable quick answers for buying, selling, saved items, offers and messages."]
+];
+
+const HELP = [
+  ["How do I buy something?", "Open a listing in the Marketplace, then make an offer or message the seller. Payments are not connected yet, so there is no fake checkout — accepting an offer only marks a listing reserved."],
+  ["How do I sell?", "Use the Sell page: title, category, price, size, condition, location and description. Your listing appears in the Marketplace right away (stored in this browser until the backend is deployed)."],
+  ["Where are my saved items?", "Tap Save on any listing; everything is on the Saved page and the nav count updates instantly. Saved items persist across pages and reloads."],
+  ["Size 8 boots?", "In the Marketplace, tick \u201cSize 8 boots only\u201d — the Ariat Rambler size-8 spotlight ($151.96) is the all-day-wear pick."],
+  ["Offers and messages", "Make an offer or message a seller from any listing. Track them on the Offers and Messages pages; withdraw an offer anytime."],
+  ["Is there an app?", "Yes — the Expo app (Shop / Sell / Saved / Menu). See the App page for Expo Go test steps. No App Store / Google Play listing yet."],
+  ["Accounts and payments — honest status", "Real sign-in is not connected yet (auth returns 501 auth_not_configured) and payments are not connected. Seed listings are marked DEMO."]
 ];
 
 const store = {
@@ -156,7 +179,7 @@ function renderThreads() {
 function openDetail(id) {
   const l = byId(id);
   if (!l) return;
-  if (!$("#detail")) { location.href = "marketplace.html?open=" + encodeURIComponent(id); return; }
+  if (!$("#detail")) { location.href = PAGE_PREFIX + "marketplace.html?open=" + encodeURIComponent(id); return; }
   selectedId = id;
   const similar = allListings().filter((x) => x.category === l.category && x.id !== l.id);
   $("#detail").hidden = false;
@@ -188,7 +211,7 @@ function openDetail(id) {
     const fd = new FormData(e.target);
     offers.unshift({ listingId: l.id, title: l.title, amount: Number(fd.get("amount")), message: fd.get("message"), status: "sent" });
     persist(); renderAll();
-    $("#detailMsg").textContent = "Offer sent — see the Offers page (offers.html). Payments are not connected yet.";
+    $("#detailMsg").textContent = "Offer sent — see the Offers page (page/offers.html). Payments are not connected yet.";
   });
   $("#messageForm").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -197,7 +220,7 @@ function openDetail(id) {
     if (!t) { t = { listingId: l.id, title: l.title, seller: l.seller || "You", messages: [] }; threads.unshift(t); }
     t.messages.push({ from: "You", text });
     persist(); renderAll();
-    $("#detailMsg").textContent = "Message sent — see the Messages page (messages.html).";
+    $("#detailMsg").textContent = "Message sent — see the Messages page (page/messages.html).";
   });
 }
 
@@ -220,11 +243,38 @@ function renderDocs() {
 
 function renderPhotos() {
   if (!$("#photoGrid")) return;
-  $("#photoGrid").innerHTML = CATALOG.map((l) => `<article class="card">
+  const q = ($("#photoSearch")?.value || "").trim().toLowerCase();
+  const list = CATALOG.filter((l) => !q ||
+    [l.title, l.category, l.size, l.blurb].join(" ").toLowerCase().includes(q));
+  $("#photoGrid").innerHTML = list.map((l) => `<article class="card">
     <img src="${esc(l.img)}" alt="${esc(l.title)}"><h3>${esc(l.title)}</h3>
     <p class="muted">${esc(l.category)}${l.size ? " · Size " + esc(l.size) + " spotlight" : ""}</p>
     <p class="price">${money(l.price)}</p>
-    <button class="btn small" data-open="${esc(l.id)}">Open listing</button></article>`).join("");
+    <button class="btn small" data-open="${esc(l.id)}">Open listing</button>
+    <button class="btn small ghost" data-save="${esc(l.id)}" aria-pressed="${saved.has(l.id)}">${saved.has(l.id) ? "Saved ✓" : "Save"}</button></article>`).join("");
+  if ($("#photosEmpty")) $("#photosEmpty").hidden = list.length > 0;
+}
+
+function renderNotifications() {
+  if (!$("#notificationList")) return;
+  const items = [
+    ...offers.map((o) => ["💬 Offer", `${money(o.amount)} — ${o.title} (${o.status})`, PAGE_PREFIX + "offers.html"]),
+    ...threads.map((t) => ["✉️ Message", `${t.title} — ${t.seller}: ${t.messages.length} message${t.messages.length === 1 ? "" : "s"}`, PAGE_PREFIX + "messages.html"]),
+    ...allListings().filter((l) => saved.has(l.id)).map((l) => ["🔖 Saved", l.title, PAGE_PREFIX + "saved.html"]),
+    ...myListings.map((l) => ["🏷️ Your listing", l.title, PAGE_PREFIX + "sell.html"])
+  ];
+  $("#notificationList").innerHTML = items.map(([kind, text, href]) =>
+    `<div class="card"><h3>${esc(kind)}</h3><p class="muted">${esc(text)}</p><a class="btn small ghost" href="${href}">Open</a></div>`).join("");
+  if ($("#notificationsEmpty")) $("#notificationsEmpty").hidden = items.length > 0;
+}
+
+function renderHelp() {
+  if (!$("#helpGrid")) return;
+  const q = ($("#helpSearch")?.value || "").trim().toLowerCase();
+  $("#helpGrid").innerHTML = HELP
+    .filter(([t, b]) => !q || (t + " " + b).toLowerCase().includes(q))
+    .map(([t, b]) => `<article class="card"><h3>${esc(t)}</h3><p class="muted">${esc(b)}</p></article>`).join("")
+    || `<p class="card muted">No help topics match that search.</p>`;
 }
 
 function renderFeatured() {
@@ -234,7 +284,7 @@ function renderFeatured() {
 
 function renderAll() {
   renderStats(); renderChips(); renderMarketplace(); renderSaved();
-  renderMine(); renderOffers(); renderThreads(); renderRepos(); renderDocs(); renderPhotos(); renderFeatured();
+  renderMine(); renderOffers(); renderThreads(); renderRepos(); renderDocs(); renderPhotos(); renderNotifications(); renderHelp(); renderFeatured();
 }
 
 document.addEventListener("click", (e) => {
@@ -249,7 +299,7 @@ document.addEventListener("click", (e) => {
   }
   const chip = e.target.closest("[data-cat]");
   if (chip) {
-    if (!$("#listingGrid")) { location.href = "marketplace.html?cat=" + encodeURIComponent(chip.dataset.cat); return; }
+    if (!$("#listingGrid")) { location.href = PAGE_PREFIX + "marketplace.html?cat=" + encodeURIComponent(chip.dataset.cat); return; }
     activeCategory = chip.dataset.cat;
     renderChips(); renderMarketplace();
     $("#marketplace")?.scrollIntoView({ behavior: "smooth" });
@@ -273,6 +323,8 @@ $("#sort")?.addEventListener("change", renderMarketplace);
 $("#size8")?.addEventListener("change", renderMarketplace);
 $("#repoSearch")?.addEventListener("input", renderRepos);
 $("#docSearch")?.addEventListener("input", renderDocs);
+$("#photoSearch")?.addEventListener("input", renderPhotos);
+$("#helpSearch")?.addEventListener("input", renderHelp);
 
 $("#sellForm")?.addEventListener("submit", (e) => {
   e.preventDefault();
